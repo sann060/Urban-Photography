@@ -1,0 +1,754 @@
+/* Site-wide background and font setup */
+body {
+    margin: 0;
+    background: url("../media/BG.png");
+    background-size: cover;
+    font-family: 'Lucida Sans', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Dark gradient overlay on background */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 85%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0));
+    z-index: -1;
+}
+
+/* Main sticky navbar container */
+.navbar {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    box-sizing: border-box;
+}
+
+/* Logo container */
+.nav-left {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Logo image */
+.nav-left img { 
+    height: 60px;
+    width: auto;
+    object-fit: contain; 
+}
+
+/* Center title in the navbar */
+.nav-title { 
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+}
+
+/* Hide checkbox for hamburger toggle */
+#menu-toggle { 
+    display: none;
+}
+
+/* Hamburger icon for mobile */
+.hamburger { 
+    display: none;
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Navigation links list */
+.nav-links { 
+    list-style: none;
+    display: flex;
+    gap: 18px;
+    margin-right: 10px;
+}
+
+/* Navbar links */
+.nav-links li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-links li a:hover {
+    opacity: 0.6;
+}
+
+/* Mobile navbar layout */
+@media (max-width: 1400px) { 
+    .hamburger { display: block; }
+
+    /* Distributes space around the logo, title, and hamburger */
+    .navbar {
+        justify-content: space-around; 
+    }
+
+    /* Center title adjustments for mobile */
+    .nav-title {
+        position: static; /* Removes absolute positioning */
+        transform: none; /* Removes translation */
+        left: auto; /* Removes the left property */
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 90%;
+        background: rgba(0,0,0,0.95);
+        flex-direction: column;
+        display: none;
+        padding: 20px 0;
+        padding-left: 10px;
+    }
+
+    #menu-toggle:checked + .hamburger + .nav-links {
+        display: flex;
+    }
+}
+
+
+/*HOME PAGE (index.html)*/
+
+/* Intro text area */
+.page-intro {
+    text-align: center;
+    max-width: 850px;
+    margin: 20px auto 40px; 
+    padding: 0 20px;
+    z-index: 30;
+    position: relative;
+}
+
+/* Page title */
+.tagline {
+    font-size: 2.2rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+/* Supporting paragraph */
+.description {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* Gallery card container */
+.gallery-container { 
+    display: flex; 
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px 40px 40px;
+}
+
+/* Card container */
+.photo-card {
+    width: 260px;
+    height: 360px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1a1a1a;
+    transition: 0.3s;
+    position: relative;
+}
+
+/* Card image */
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+/* Hover motion + shadow */
+.photo-card:hover {
+    transform: translateY(-20px) scale(1.05);
+    box-shadow: 0 25px 40px rgba(0,0,0,0.85);
+}
+
+.photo-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Caption overlay */
+.caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px;
+    text-align: center;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s;
+}
+
+.photo-card:hover .caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Explore button container */
+.explore-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+/* Button styling */
+.explore-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #ffffff;
+    color: #000;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.explore-btn:hover {
+    transform: translateY(-5px);
+    background: #e6e6e6;
+}
+
+/* Home page card responsiveness */
+@media (max-width: 900px) {
+    .photo-card { width: 220px; height: 300px; }
+}
+@media (max-width: 600px) {
+    .photo-card { width: 90%; height: 260px; }
+}
+
+/* Intro section */
+.top-side { margin-top: 20px; }
+.top-side h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+.top-side p {
+    text-align: center;
+    color: #cccccc;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+}
+
+/* Main grid layout */
+.gallerylayout { 
+    display: grid;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 15px;
+
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: 
+        "hero hero hero"
+        "a b c"
+        "d d d"
+        "e f g"
+        "h h h";
+}
+
+/* Grid item assignments */
+#mainimage { grid-area: hero; }
+#photo-1 { grid-area: a; }
+#photo-2 { grid-area: b; }
+#photo-3 { grid-area: c; }
+#bottomimage{ grid-area: d; }
+#photo-4 { grid-area: e;}
+#photo-5 { grid-area: f;}
+#photo-6 { grid-area: g;}
+#photo-7 { grid-area: h;}
+
+/* Image container */
+figure {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #333;
+    background-color: #1a1a1a;
+    border-radius: 4px;
+}
+
+/* Grid images */
+figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+figure:hover img {
+    transform: scale(1.05);
+}
+
+/* Caption */
+figcaption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 8px 5px 10px 15px;
+    font-size: 0.9em;
+}
+
+/* Mobile grid layout */
+@media screen and (max-width: 768px) {
+    .gallerylayout {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "hero" 
+            "a" 
+            "b"
+            "c"
+            "d"
+            "e"
+            "f"
+            "g"
+            "h";
+    }
+}
+
+/* Top header */
+.resource-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(180deg, #1a1a1a, #000); 
+    border-bottom: 2px solid #333;
+    margin-bottom: 40px;
+}
+
+/* Header title */
+.resource-header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: #f0f0f0;
+}
+
+/* Main wrapper */
+.resource-layout {
+    max-width: 1400px; 
+    margin: 0 auto 100px;
+    padding: 0 20px;
+}
+
+/* Grid for resource cards */
+.resource-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 40px;
+}
+
+/* Resource cards */
+.resource-section {
+    background: #1e1e1e;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover lift */
+.resource-section:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.8);
+    border-color: #555;
+}
+
+/* Image/text vertical card */
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+}
+
+/* Tool label */
+.tool-caption {
+    margin-top: 12px;
+    font-size: 1.1em;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Make sections span entire grid width */
+#books, #video, #audio, #editing {
+    grid-column: 1 / -1;
+}
+
+/* Section heading */
+.resource-section h2 {
+    margin-top: 0;
+    font-size: 2em;
+    border-bottom: 1px solid #444;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+/* Books layout */
+.books-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.books-container ul {
+    flex: 1;
+    padding-left: 0;
+}
+
+.books-container ul li {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+/* Book cover image */
+.book-image {
+    width: 350px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.7);
+    transition: transform 0.3s;
+}
+
+.book-image:hover {
+    transform: scale(1.05);
+}
+
+/* Editing tools image grid */
+.editing-images-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Individual editing tool images */
+.editing-images-container img {
+    width: 300px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease;
+}
+
+/* Hover effect for editing tool images */
+.editing-images-container img:hover {
+    transform: scale(1.05);
+}
+
+/* Video & audio blocks */
+.video-wrapper,
+.audio-wrapper {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 20px;
+    background: #000;
+}
+
+/* Video aspect ratio */
+.video-wrapper {
+    position: relative;
+    padding-top: 56.25%;
+}
+
+/* Embedded video styling */
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Audio container */
+.audio-wrapper {
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Audio player styling */
+.audio-wrapper audio {
+    width: 100%;
+}
+
+/* Responsive resource page */
+@media screen and (max-width: 900px) {
+    .resource-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .books-container {
+        flex-direction: column-reverse;
+    }
+
+    .book-image {
+        width: 100%;
+    }
+
+    .editing-images-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .editing-images-container img {
+        width: 80%;
+        max-width: 250px;
+    }
+
+    .tool-card {
+        width: 100%;
+    }
+}
+
+/* Form container */
+.submission-container { 
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.85);
+}
+
+/* Form title */
+.submission-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+/* Individual form groups */
+.form-group { 
+    margin-bottom: 20px;
+}
+
+/* Form labels */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* All input fields */
+.form-group input[type="text"], 
+.form-group input[type="email"], 
+.form-group input[type="file"],
+.form-group input[type="url"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #333333;
+    color: #fff;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+/* Textarea resizing */
+.form-group textarea {
+    resize: vertical;
+}
+
+
+/* Input focus effect */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid #555555;
+}
+
+/* Submit button */
+.submit-btn { 
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #ffffff;
+    color: #111;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #cccccc;
+}
+
+/* Main references container */
+.references-container { 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 30px 20px;
+    flex-wrap: nowrap;
+}
+
+
+/* References box styling */
+.references-box { 
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px;
+    background: #1a1a1a; 
+    border-radius: 15px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.85);
+    line-height: 1.6;
+}
+
+/* References headings */
+.references-box h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+/* Subheadings */
+.references-box h3 {
+    font-size: 1.6rem;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #444; 
+}
+
+/* Sub-subheadings */
+.references-box h4 {
+    font-size: 1.2rem;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: #ccc; 
+}
+
+/* Reference lists */
+.references-box ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+
+/* Individual reference items */
+.references-box ul li {
+    word-break: break-all; 
+    margin-bottom: 5px;
+}
+
+/* Reference links */
+.references-box a {
+    color: #99ccff; 
+    text-decoration: none;
+}
+
+/* Sidebar container styling */
+.references-container aside,
+.sidebar {
+    max-width: 300px; /* fixed width for sidebar */
+    padding: 20px 25px; 
+    background: #1a1a1a; 
+    border-radius: 15px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.85);
+    line-height: 1.6;
+    margin: 0;
+}
+/* Sidebar box styling */
+.sidebar {
+    background: #1a1a1a;
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.85);
+    height: fit-content;
+    width: 280px;
+}
+
+/* Sidebar heading */
+.sidebar h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #444;
+    padding-bottom: 10px;
+}
+
+/* Sidebar list */
+.sidebar ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Sidebar list items */
+.sidebar ul li {
+    margin-bottom: 12px;
+}
+
+/* Sidebar links */
+.sidebar ul li a {
+    color: #99ccff; 
+    text-decoration: none;
+    /* font-size: 1.1rem; */
+}
+
+.sidebar ul li a:hover {
+    text-decoration: underline;
+}
+
+
+/* Link hover effect */
+.references-box a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile: stack the boxes */
+@media (max-width: 900px) {
+    .references-container {
+        grid-template-columns: 1fr; /* stack main + sidebar */
+    }
+}
+
+#footer { 
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    background: rgba(0,0,0,0.85);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    letter-spacing: 1px;
+}

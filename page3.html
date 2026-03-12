@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Sets character encoding and ensures responsive design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title shown on browser tab -->
+    <title>Guides</title>
+
+    <!-- Metadata: author name -->
+    <meta name="author" content="Sannyukta">
+
+    <!-- External stylesheet link -->
+    <link rel="stylesheet" href="assets/CSS/style.css">
+</head>
+
+<body class="resources-page">
+
+    <!-- Navigation bar for site-wide links -->
+    <nav class="navbar">
+
+        <!-- Logo section on the left side -->
+        <div class="nav-left"><img src="./assets/media/logo.png" alt="Logo"></div>
+
+        <!-- Website title in the navbar -->
+        <div class="nav-title">Urban Photography</div>
+
+        <!-- Mobile navigation toggle checkbox -->
+        <input type="checkbox" id="menu-toggle">
+
+        <!-- Hamburger icon for smaller screens -->
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+        <!-- Navigation link list -->
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="page2.html">Gallery</a></li>
+            <li><a href="page3.html">Guides</a></li>
+            <li><a href="page4.html">Submit Your Work</a></li>
+            <li><a href="references.html">Our References</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Header introducing the resources section -->
+    <header class="resource-header">
+        <h1>Resources for Urban Photographers</h1>
+        <p>Level up your photography skills with curated learning material, guides, and recommended gear.</p>
+    </header>
+
+    <!-- Main layout for all resource categories -->
+    <main class="resource-layout">
+
+        <!-- Main content column containing all resource sections -->
+        <section class="resource-content">
+
+            <!-- Books and guides section -->
+            <div class="resource-section" id="books">
+                <h2>Books & Guides</h2>
+                <div class="books-container">
+                    <!-- List of recommended books -->
+                    <ul>
+                        <li>"Street Photography Now" — Thames & Hudson</li>
+                        <li>"The Art of Urban Photography" — John Doe</li>
+                        <li>"Understanding Exposure" — Bryan Peterson</li>
+                        <li>"Humans of New York" — Brandon Stanton</li>
+                    </ul>
+
+                    <!-- Supporting image for the books section -->
+                    <img src="assets/media/Books_&_Guides.jpg" alt="books and guides" class="book-image">
+                </div>
+            </div>
+
+            <!-- List of helpful photography websites -->
+            <div class="resource-section" id="websites">
+                <h2>Photography Websites</h2>
+                <ul>
+                    <li>Digital Photography School</li>
+                    <li>500px Tutorials</li>
+                    <li>ShotKit</li>
+                    <li>Street Hunters</li>
+                    <li>Mango Street (YouTube)</li>
+                </ul>
+            </div>
+
+            <!-- Recommended gear section -->
+            <div class="resource-section" id="gear">
+                <h2>Recommended Gear</h2>
+                <ul>
+                    <li>Sony A6400 / Canon R50 / Fujifilm XT30</li>
+                    <li>35mm & 50mm Fast Prime Lenses</li>
+                    <li>Portable LED Light Panels</li>
+                    <li>DJI Osmo Pocket Camera</li>
+                    <li>Handheld Gimbal for Smooth Shots</li>
+                </ul>
+            </div>
+
+            <!-- Editing tools section with images -->
+            <div class="resource-section" id="editing">
+                <h2>Editing Tools</h2>
+                <div class="editing-images-container">
+
+                    <!-- Individual editing app card -->
+                    <div class="tool-card">
+                        <img src="assets/media/Adobe_Lightroom.jpg" alt="Adobe Lightroom Classic + Mobile">
+                        <p class="tool-caption">Adobe Lightroom</p>
+                    </div>
+
+                    <!-- Individual editing app card -->
+                    <div class="tool-card">
+                        <img src="assets/media/visco.jpg" alt="VSCO Film Filters">
+                        <p class="tool-caption">VSCO App</p>
+                    </div>
+
+                    <!-- Individual editing app card -->
+                    <div class="tool-card">
+                        <img src="assets/media/Snapseed.jpg" alt="Snapseed (Free Mobile Editor)">
+                        <p class="tool-caption">Snapseed</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Featured video tutorial section -->
+            <div class="resource-section" id="video">
+                <h2>Featured Video Tutorial</h2>
+                <p>Learn the essentials of shooting cinematic urban photography with this beginner-friendly guide.</p>
+
+                <!-- Responsive YouTube video embed -->
+                <div class="video-wrapper">
+                    <iframe width="560" height="315"
+                        src="https://www.youtube.com/embed/Qhf4pGA_R2c?si=8MS01-u63vRAb9vt"
+                        title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Featured audio tutorial section -->
+            <div class="resource-section" id="audio">
+                <h2>Featured Audio Tutorial</h2>
+                <p>Listen to essential tips for shooting cinematic urban photography in this beginner-friendly audio guide.</p>
+
+                <!-- Embedded audio player -->
+                <div class="audio-wrapper">
+                    <audio controls>
+                        <source src="./assets/media/Street Photography without the People.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer showing copyright information -->
+    <footer id="footer">
+        <p>© 2025 Urban Photography — All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
